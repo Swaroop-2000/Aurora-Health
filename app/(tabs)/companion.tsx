@@ -241,11 +241,12 @@ You must return ONLY a raw JSON object matching this exact schema:
         model: modelToUse,
         messages: apiMessages,
         temperature: 0.1,
-        max_tokens: 1024
+        max_tokens: 2048
       };
 
       if (visionPayloads.length === 0) {
         requestBody.response_format = { type: "json_object" };
+        requestBody.reasoning_effort = "low";
       }
 
       const response = await fetch(LLAMA_URL, {

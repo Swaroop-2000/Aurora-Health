@@ -89,12 +89,15 @@ Make it sound like a premium health coach. Use exactly one or two emojis. Do not
             model: "openai/gpt-oss-120b",
             messages: [{ role: "user", content: prompt }],
             temperature: 0.7,
-            max_tokens: 100
+            max_tokens: 512,
+            reasoning_effort: "low"
           })
         });
 
+        if (!response.ok) throw new Error("Failed to fetch insight");
         const data = await response.json();
-        const insight = data.choices[0].message.content.trim().replace(/^"|"$/g, '');
+        const insight = (data?.choices?.[0]?.message?.content || "").trim().replace(/^"|"$/g, '');
+        if (!insight) throw new Error("Empty insight");
         
         if (isMounted) {
           setDynamicInsight(insight);

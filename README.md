@@ -2,15 +2,12 @@
 
 An AI-powered, gamified mobile health and wellness tracking application built with React Native, Expo, and Firebase. Designed to help users monitor hydration, nutrition, sleep cycles, and daily habits with real-time cloud synchronization and interactive analytics.
 
-> [!NOTE]
-> **AI Functionality Status:** Aurora's AI functionality was operational during development. The original LLM model used through the Groq API has since been decommissioned by the provider. Restoring the AI functionality requires migration to a supported model.
-
 ---
 
 ## Features
 
 - **Holistic Wellness Tracking:** Log and monitor daily hydration, nutrition/meals, sleep schedules, and personal habits.
-- **AI Health Companion & Insights:** Personalized health insights and conversational support powered by the Groq API (LLaMA 3.3), with local caching via AsyncStorage.
+- **AI Health Companion & Insights:** Personalized health insights, multimodal image/document analysis, and voice-to-text logging powered by the Groq API (`openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, and `whisper-large-v3-turbo`), with local caching via AsyncStorage.
 - **Real-Time Cloud Sync & Auth:** Serverless backend using Firebase Authentication and Cloud Firestore with offline persistence.
 - **Gamification & Streak Engine:** Custom React Context-based streak tracking with midnight reset handling, milestone achievement badges, and smart client-side notifications.
 - **Interactive Analytics:** Dark-mode UI featuring custom charts and consistency visualizations powered by `react-native-gifted-charts`.
@@ -23,7 +20,7 @@ An AI-powered, gamified mobile health and wellness tracking application built wi
 - **Styling:** NativeWind (`^4.2.5`), Tailwind CSS, Expo Linear Gradient
 - **State & Local Persistence:** React Context API, AsyncStorage
 - **Backend & Database:** Firebase (`^9.23.0` — Firestore & Authentication)
-- **AI Integration:** Groq API (LLaMA 3.3)
+- **AI Integration:** Groq API (`openai/gpt-oss-120b` for text/JSON, `qwen/qwen3.8-27b` for vision, `whisper-large-v3-turbo` for voice)
 - **Data Visualization:** `react-native-gifted-charts`, `react-native-svg`
 - **Build & CI/CD:** Expo Application Services (EAS)
 

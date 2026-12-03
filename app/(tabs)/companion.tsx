@@ -215,10 +215,10 @@ You must return ONLY a raw JSON object matching this exact schema:
 }`;
 
       let apiMessages: any[] = [];
-      let modelToUse = "llama-3.3-70b-versatile";
+      let modelToUse = "openai/gpt-oss-120b";
 
       if (visionPayloads.length > 0) {
-        modelToUse = "meta-llama/llama-3.2-11b-vision-instruct";
+        modelToUse = "qwen/qwen3.8-27b";
         const contentArray: any[] = [
           { type: "text", text: prompt + "\n\nUser text: " + (text ? `[Attached Files: ${fileNames}] ${text}` : `[Attached Files: ${fileNames}] Please analyze this.`) }
         ];

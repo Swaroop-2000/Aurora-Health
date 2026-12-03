@@ -95,6 +95,7 @@ export default function CompanionScreen() {
   const [selectedMessageIds, setSelectedMessageIds] = useState<Set<string>>(new Set());
   const [sessionToDelete, setSessionToDelete] = useState<string | null>(null);
   const scrollViewRef = useRef<ScrollView>(null);
+  const skipNextSaveRef = useRef(false);
 
   // 1. Initial Load: Listen to Firestore subcollection for chat history
   useEffect(() => {
@@ -123,6 +124,10 @@ export default function CompanionScreen() {
 
   // 2. Saving Sessions: Write to Firestore subcollection
   useEffect(() => {
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
+    }
     if (messages.length > 1 && userUid) {
       const chatRef = doc(db, 'users', userUid, 'chats', currentChatId);
       // We don't need to await this inside the effect, it saves in the background
@@ -896,6 +901,7 @@ You must return ONLY a raw JSON object matching this exact schema:
                         <TouchableOpacity 
                           className={`flex-1 flex-row items-center p-4 rounded-2xl border ${isSelected ? 'bg-indigo-500/10 border-indigo-500/30' : 'bg-white/5 border-white/10'}`}
                           onPress={() => {
+                            skipNextSaveRef.current = true;
                             setMessages(session.messages);
                             setCurrentChatId(session.id);
                             setIsHistoryModalVisible(false);
